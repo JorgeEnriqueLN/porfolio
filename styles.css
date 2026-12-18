@@ -20,8 +20,8 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 10 20px;
-    height: 50px;
+    padding: 10px 20px;
+    min-height: 50px;
     max-width: 1200px;
     margin: 0 auto;
 }
@@ -58,6 +58,7 @@ body {
   border-radius: 12px;
   background: #e6e5e5;  
   box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  scroll-margin-top: 90px;
 }
 
 .seccion p {
@@ -73,7 +74,8 @@ body {
 #inicio {
   display: flex; 
   align-items: center;
-  gap: 300px;
+  justify-content: space-between;
+  gap: 40px;
   border-radius: 15px;
 }
 .mi-nombre{
@@ -305,14 +307,60 @@ body {
 }
 
 
-/* Responsivo (para celulares) */
-/* @media (max-width: 768px) {
-  .sobre-mi {
+/* Responsivo (para celulares y pantallas medianas) */
+@media (max-width: 768px) {
+  .navbar {
     flex-direction: column;
-    text-align: center;
+    gap: 10px;
+    padding: 10px 15px;
   }
 
-  .sobre-mi img {
-    margin-bottom: 20px;
+  .nav-menu {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 0;
+    margin: 0;
   }
-} */
+
+  .nav-menu a {
+    padding: 5px 8px;
+  }
+
+  .seccion {
+    margin: 40px 16px;
+  }
+
+  #inicio {
+    margin-top: 130px;
+  }
+
+  #inicio,
+  #sobre-mi {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+
+  #inicio .inicio-texto {
+    order: 2;
+  }
+
+  #inicio img {
+    order: 1;
+  }
+
+  .contenedor-proyectos {
+    grid-template-columns: 1fr;
+  }
+
+  .contenido-flex {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .redes-icons {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

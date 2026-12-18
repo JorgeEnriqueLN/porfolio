@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function nextSlide(slider) {
         // 1. Encontrar la imagen activa actual en este slider
         const currentActive = slider.querySelector('.slider-img.active');
+        if (!currentActive) return;
         
         // 2. Remover la clase 'active' de la imagen actual
         currentActive.classList.remove('active');
@@ -41,33 +42,33 @@ document.addEventListener('DOMContentLoaded', function() {
     // 1. Obtener el botón por su ID
     const btnArriba = document.getElementById("btnVolverArriba");
     
-    // Si el botón no existe, detenemos la ejecución (por seguridad)
-    if (!btnArriba) return; 
-
-    // 2. Función que maneja la aparición/ocultamiento del botón
-    window.onscroll = function() {
-        // Si el scroll vertical es mayor a 200px (o el valor que decidas)
-        if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-            btnArriba.classList.add("mostrar"); // Añade la clase que lo hace visible (CSS)
-        } else {
-            btnArriba.classList.remove("mostrar"); // Oculta la clase
-        }
-    };
-
-    // 3. Función que maneja el desplazamiento al hacer clic
-    btnArriba.addEventListener('click', function() {
-        // Desplazamiento suave al inicio de la página
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth' // Hace que el scroll no sea instantáneo
+    // Si el botón existe, configuramos su visibilidad y clic
+    if (btnArriba) {
+        // 2. Función que maneja la aparición/ocultamiento del botón
+        window.addEventListener('scroll', function() {
+            // Si el scroll vertical es mayor a 200px (o el valor que decidas)
+            if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+                btnArriba.classList.add("mostrar"); // Añade la clase que lo hace visible (CSS)
+            } else {
+                btnArriba.classList.remove("mostrar"); // Oculta la clase
+            }
         });
-    });
+
+        // 3. Función que maneja el desplazamiento al hacer clic
+        btnArriba.addEventListener('click', function() {
+            // Desplazamiento suave al inicio de la página
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth' // Hace que el scroll no sea instantáneo
+            });
+        });
+    }
 
     // ==========================================================
     // CÓDIGO PARA MOSTRAR LA FECHA ACTUAL
     // ==========================================================
 
-      const fechaElemento = document.getElementById('fechaActual');
+    const fechaElemento = document.getElementById('fechaActual');
     const yearElemento = document.getElementById('year');
     
     // Obtener la fecha de hoy
